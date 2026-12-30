@@ -18,6 +18,8 @@
   let ws = null;
   let terrain = null;
   let currentMode = "manual";
+  let lastLaunchVariant = "R0";
+  let pausedFlag = false;
   let leftState = null;
   let rightState = null;
   let particles = [];
@@ -102,6 +104,8 @@
     currentMode = $("modeSelect").value;
     const runId = $("runSelect").value || "R3_s1";
     const variant = forceVariant || (currentMode === "manual" ? "R0" : runId.split("_")[0]);
+    lastLaunchVariant = variant;
+    pausedFlag = false;
     const mission = $("missionSelect").value || "calm_moon";
     const seed = parseInt($("seedInput").value || "0", 10);
     const speed = parseFloat($("speedSelect").value || "1");
@@ -247,13 +251,29 @@
     ctx.translate(rx, ry);
     ctx.rotate(-st.angle);
 
-    // Thruster flame cone
+    // Thruster flame cones (main + left/right RCS)
     if (!st.done && st.action === 2) {
       ctx.fillStyle = "#f59e0b";
       ctx.beginPath();
       ctx.moveTo(-7, 14);
       ctx.lineTo(7, 14);
       ctx.lineTo(0, 32 + Math.random() * 10);
+      ctx.closePath();
+      ctx.fill();
+    } else if (!st.done && st.action === 1) {
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.moveTo(-12, -8);
+      ctx.lineTo(-12, 0);
+      ctx.lineTo(-24 - Math.random() * 6, -4);
+      ctx.closePath();
+      ctx.fill();
+    } else if (!st.done && st.action === 3) {
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.moveTo(12, -8);
+      ctx.lineTo(12, 0);
+      ctx.lineTo(24 + Math.random() * 6, -4);
       ctx.closePath();
       ctx.fill();
     }
@@ -409,7 +429,10 @@
         body: JSON.stringify({
           pilot_name: currentMode === "ai" ? runId : ($("pilotName").value || "COMMANDER"),
           mode: currentMode,
-          variant_id: currentMode === "ai" ? runId.split("_")[0] : "HUMAN",
+          variant_id:
+            lastLaunchVariant === "CUSTOM"
+              ? "CUSTOM"
+              : (currentMode === "ai" ? runId.split("_")[0] : "HUMAN"),
           mission,
           seed,
           score: leftState.total_raw,
@@ -547,8 +570,13 @@
 
   // Event bindings
   window.addEventListener("keydown", (e) => {
+    const tag = document.activeElement ? document.activeElement.tagName : "";
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
-      if (document.activeElement.tagName !== "INPUT") e.preventDefault();
+      if (tag !== "INPUT" && tag !== "SELECT") e.preventDefault();
+    }
+    if (e.code === "Space" && !e.repeat && tag !== "INPUT") {
+      $("pauseBtn").click();
+      return;
     }
     keysDown.add(e.code);
     syncManualAction();
@@ -580,7 +608,6 @@
       ws.send(JSON.stringify({ cmd: "speed", speed: parseFloat($("speedSelect").value) }));
     }
   };
-  let pausedFlag = false;
   $("pauseBtn").onclick = () => {
     pausedFlag = !pausedFlag;
     if (ws && ws.readyState === WebSocket.OPEN) {

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import torch
 from fastapi.testclient import TestClient
 from stable_baselines3 import PPO
 
@@ -43,6 +44,7 @@ def test_bootstrap_ci() -> None:
 
 
 def test_onnx_export_parity(tmp_path: Path) -> None:
+    torch.set_num_threads(1)
     env = make_env(variant=None, seed=0)
     try:
         model = PPO("MlpPolicy", env, n_steps=64, batch_size=32, verbose=0, device="cpu")

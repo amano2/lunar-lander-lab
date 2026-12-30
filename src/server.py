@@ -442,14 +442,13 @@ async def play_websocket(websocket: WebSocket) -> None:
             }
         )
 
+    recv_task: asyncio.Task[str] | None = asyncio.create_task(websocket.receive_text())
     try:
         while True:
-            # Drain queued control messages without blocking the 50 Hz loop
-            while True:
-                try:
-                    raw_msg = await asyncio.wait_for(websocket.receive_text(), timeout=0.002)
-                except asyncio.TimeoutError:
-                    break
+            # Consume completed control messages without cancelling receive_text()
+            while recv_task is not None and recv_task.done():
+                raw_msg = recv_task.result()
+                recv_task = asyncio.create_task(websocket.receive_text())
                 msg = json.loads(raw_msg)
                 cmd = msg.get("cmd")
                 if cmd == "start":
@@ -533,4 +532,6 @@ async def play_websocket(websocket: WebSocket) -> None:
     except WebSocketDisconnect:
         pass
     finally:
+        if recv_task is not None and not recv_task.done():
+            recv_task.cancel()
         _close_envs()
