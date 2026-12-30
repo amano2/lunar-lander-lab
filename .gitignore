@@ -1,0 +1,16 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Heavy RL checkpoints & monitor logs (keep configs, metrics.csv, eval.json, clips, plots)
+runs/*/model.zip
+runs/*/policy.onnx
+runs/*/eval_logs/
+runs/*/monitors/
+results/lab.db-shm
+results/lab.db-wal

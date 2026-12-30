@@ -1,0 +1,363 @@
+{
+  "episodes": 50,
+  "mean": 12.8314,
+  "std": 33.339,
+  "landing_rate": 0.02,
+  "hover_rate": 0.98,
+  "mean_ep_len": 994.54,
+  "solved": false,
+  "outcomes": [
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "landed",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout"
+  ],
+  "episode_details": [
+    {
+      "episode": 0,
+      "score": 6.011,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 1,
+      "score": -23.1156,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 2,
+      "score": -27.4871,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 3,
+      "score": -7.2951,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 4,
+      "score": -5.0778,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 5,
+      "score": 58.2737,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 6,
+      "score": -7.6082,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 7,
+      "score": 16.0531,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 8,
+      "score": 48.1464,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 9,
+      "score": -8.6072,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 10,
+      "score": -8.9895,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 11,
+      "score": 26.2821,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 12,
+      "score": 14.1089,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 13,
+      "score": -4.0025,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 14,
+      "score": 9.1256,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 15,
+      "score": 21.1915,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 16,
+      "score": 40.4122,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 17,
+      "score": 44.6035,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 18,
+      "score": -21.2146,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 19,
+      "score": 11.9264,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 20,
+      "score": 190.4732,
+      "length": 727,
+      "outcome": "landed"
+    },
+    {
+      "episode": 21,
+      "score": -24.4821,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 22,
+      "score": 30.4204,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 23,
+      "score": 44.5252,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 24,
+      "score": 2.5934,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 25,
+      "score": 23.6145,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 26,
+      "score": 33.8249,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 27,
+      "score": 27.7016,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 28,
+      "score": 47.0173,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 29,
+      "score": 29.044,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 30,
+      "score": -2.0129,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 31,
+      "score": 8.9756,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 32,
+      "score": 14.8901,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 33,
+      "score": 10.3379,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 34,
+      "score": 33.8135,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 35,
+      "score": 9.3032,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 36,
+      "score": 8.0753,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 37,
+      "score": -6.4648,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 38,
+      "score": 10.7607,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 39,
+      "score": 5.2752,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 40,
+      "score": -22.3025,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 41,
+      "score": -0.0025,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 42,
+      "score": -6.5961,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 43,
+      "score": 39.4419,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 44,
+      "score": -22.5581,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 45,
+      "score": 11.6998,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 46,
+      "score": -7.1084,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 47,
+      "score": -22.1206,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 48,
+      "score": -8.3656,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 49,
+      "score": -0.9416,
+      "length": 1000,
+      "outcome": "timeout"
+    }
+  ]
+}

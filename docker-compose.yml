@@ -1,0 +1,11 @@
+services:
+  mission-control:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./runs:/app/runs
+      - ./results:/app/results
+      - ./clips:/app/clips
+    environment:
+      - OMP_NUM_THREADS=1

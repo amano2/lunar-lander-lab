@@ -1,0 +1,363 @@
+{
+  "episodes": 50,
+  "mean": 265.2231,
+  "std": 27.5243,
+  "landing_rate": 0.98,
+  "hover_rate": 0.02,
+  "mean_ep_len": 286.98,
+  "solved": true,
+  "outcomes": [
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "timeout",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed",
+    "landed"
+  ],
+  "episode_details": [
+    {
+      "episode": 0,
+      "score": 274.9732,
+      "length": 288,
+      "outcome": "landed"
+    },
+    {
+      "episode": 1,
+      "score": 259.377,
+      "length": 268,
+      "outcome": "landed"
+    },
+    {
+      "episode": 2,
+      "score": 238.2181,
+      "length": 264,
+      "outcome": "landed"
+    },
+    {
+      "episode": 3,
+      "score": 216.2515,
+      "length": 261,
+      "outcome": "landed"
+    },
+    {
+      "episode": 4,
+      "score": 244.0784,
+      "length": 264,
+      "outcome": "landed"
+    },
+    {
+      "episode": 5,
+      "score": 269.5398,
+      "length": 284,
+      "outcome": "landed"
+    },
+    {
+      "episode": 6,
+      "score": 318.9362,
+      "length": 280,
+      "outcome": "landed"
+    },
+    {
+      "episode": 7,
+      "score": 259.763,
+      "length": 254,
+      "outcome": "landed"
+    },
+    {
+      "episode": 8,
+      "score": 282.3376,
+      "length": 246,
+      "outcome": "landed"
+    },
+    {
+      "episode": 9,
+      "score": 303.5763,
+      "length": 262,
+      "outcome": "landed"
+    },
+    {
+      "episode": 10,
+      "score": 241.0224,
+      "length": 275,
+      "outcome": "landed"
+    },
+    {
+      "episode": 11,
+      "score": 251.4503,
+      "length": 261,
+      "outcome": "landed"
+    },
+    {
+      "episode": 12,
+      "score": 291.2486,
+      "length": 243,
+      "outcome": "landed"
+    },
+    {
+      "episode": 13,
+      "score": 285.7911,
+      "length": 239,
+      "outcome": "landed"
+    },
+    {
+      "episode": 14,
+      "score": 247.085,
+      "length": 291,
+      "outcome": "landed"
+    },
+    {
+      "episode": 15,
+      "score": 262.3135,
+      "length": 306,
+      "outcome": "landed"
+    },
+    {
+      "episode": 16,
+      "score": 281.388,
+      "length": 261,
+      "outcome": "landed"
+    },
+    {
+      "episode": 17,
+      "score": 307.3598,
+      "length": 277,
+      "outcome": "landed"
+    },
+    {
+      "episode": 18,
+      "score": 288.3959,
+      "length": 330,
+      "outcome": "landed"
+    },
+    {
+      "episode": 19,
+      "score": 232.6849,
+      "length": 260,
+      "outcome": "landed"
+    },
+    {
+      "episode": 20,
+      "score": 278.0051,
+      "length": 237,
+      "outcome": "landed"
+    },
+    {
+      "episode": 21,
+      "score": 295.5055,
+      "length": 276,
+      "outcome": "landed"
+    },
+    {
+      "episode": 22,
+      "score": 235.9097,
+      "length": 265,
+      "outcome": "landed"
+    },
+    {
+      "episode": 23,
+      "score": 295.446,
+      "length": 254,
+      "outcome": "landed"
+    },
+    {
+      "episode": 24,
+      "score": 293.5958,
+      "length": 298,
+      "outcome": "landed"
+    },
+    {
+      "episode": 25,
+      "score": 255.0288,
+      "length": 268,
+      "outcome": "landed"
+    },
+    {
+      "episode": 26,
+      "score": 277.6619,
+      "length": 288,
+      "outcome": "landed"
+    },
+    {
+      "episode": 27,
+      "score": 148.385,
+      "length": 1000,
+      "outcome": "timeout"
+    },
+    {
+      "episode": 28,
+      "score": 266.292,
+      "length": 292,
+      "outcome": "landed"
+    },
+    {
+      "episode": 29,
+      "score": 288.3963,
+      "length": 328,
+      "outcome": "landed"
+    },
+    {
+      "episode": 30,
+      "score": 274.9491,
+      "length": 284,
+      "outcome": "landed"
+    },
+    {
+      "episode": 31,
+      "score": 258.6812,
+      "length": 272,
+      "outcome": "landed"
+    },
+    {
+      "episode": 32,
+      "score": 255.0957,
+      "length": 281,
+      "outcome": "landed"
+    },
+    {
+      "episode": 33,
+      "score": 287.5364,
+      "length": 252,
+      "outcome": "landed"
+    },
+    {
+      "episode": 34,
+      "score": 272.9937,
+      "length": 262,
+      "outcome": "landed"
+    },
+    {
+      "episode": 35,
+      "score": 276.2241,
+      "length": 294,
+      "outcome": "landed"
+    },
+    {
+      "episode": 36,
+      "score": 266.6354,
+      "length": 302,
+      "outcome": "landed"
+    },
+    {
+      "episode": 37,
+      "score": 278.4657,
+      "length": 237,
+      "outcome": "landed"
+    },
+    {
+      "episode": 38,
+      "score": 254.9659,
+      "length": 299,
+      "outcome": "landed"
+    },
+    {
+      "episode": 39,
+      "score": 275.5804,
+      "length": 245,
+      "outcome": "landed"
+    },
+    {
+      "episode": 40,
+      "score": 266.4993,
+      "length": 256,
+      "outcome": "landed"
+    },
+    {
+      "episode": 41,
+      "score": 247.1576,
+      "length": 249,
+      "outcome": "landed"
+    },
+    {
+      "episode": 42,
+      "score": 249.7935,
+      "length": 293,
+      "outcome": "landed"
+    },
+    {
+      "episode": 43,
+      "score": 258.8422,
+      "length": 237,
+      "outcome": "landed"
+    },
+    {
+      "episode": 44,
+      "score": 294.8519,
+      "length": 328,
+      "outcome": "landed"
+    },
+    {
+      "episode": 45,
+      "score": 240.207,
+      "length": 273,
+      "outcome": "landed"
+    },
+    {
+      "episode": 46,
+      "score": 283.966,
+      "length": 268,
+      "outcome": "landed"
+    },
+    {
+      "episode": 47,
+      "score": 247.8145,
+      "length": 279,
+      "outcome": "landed"
+    },
+    {
+      "episode": 48,
+      "score": 229.8589,
+      "length": 253,
+      "outcome": "landed"
+    },
+    {
+      "episode": 49,
+      "score": 251.0194,
+      "length": 265,
+      "outcome": "landed"
+    }
+  ]
+}

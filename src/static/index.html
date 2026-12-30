@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunar Lander — Mission Control</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <div>
+        <h1>LUNAR LANDER // MISSION CONTROL</h1>
+        <p class="subtitle">LunarLander-v3 Reward-Shaping Arcade &amp; PPO Telemetry Lab</p>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <label class="ctrl">
+        <span>Callsign</span>
+        <input id="pilotName" type="text" value="COMMANDER" maxlength="20" />
+      </label>
+      <label class="ctrl">
+        <span>Mode</span>
+        <select id="modeSelect">
+          <option value="manual">Manual Pilot</option>
+          <option value="ai">AI Autopilot</option>
+          <option value="race">Human vs AI Race</option>
+        </select>
+      </label>
+      <label class="ctrl" id="runSelectWrap">
+        <span>AI Model</span>
+        <select id="runSelect"></select>
+      </label>
+      <label class="ctrl">
+        <span>Mission</span>
+        <select id="missionSelect"></select>
+      </label>
+      <label class="ctrl small">
+        <span>Seed</span>
+        <div class="seed-row">
+          <input id="seedInput" type="number" value="0" min="0" max="9999" />
+          <button id="randSeedBtn" class="btn-ghost" title="Random Seed">🎲</button>
+        </div>
+      </label>
+      <label class="ctrl small">
+        <span>Speed</span>
+        <select id="speedSelect">
+          <option value="1">1x</option>
+          <option value="2">2x</option>
+        </select>
+      </label>
+      <button id="muteBtn" class="btn-ghost" title="Toggle Audio">🔊</button>
+      <button id="launchBtn" class="btn-launch">🚀 LAUNCH ROCKET</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="viewport-panel">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        <div id="countdownOverlay" class="overlay hidden">
+          <div class="countdown-box">
+            <div class="countdown-label">IGNITION SEQUENCE</div>
+            <div id="countdownNum" class="countdown-num">T-3</div>
+          </div>
+        </div>
+        <div id="outcomeOverlay" class="overlay hidden">
+          <div class="outcome-card">
+            <div id="outcomeTitle" class="outcome-title">TOUCHDOWN!</div>
+            <div id="outcomeStats" class="outcome-stats"></div>
+            <button id="relaunchBtn" class="btn-launch">🚀 LAUNCH AGAIN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cockpit-bar">
+        <div class="thruster-pad">
+          <button id="btnLeft" class="thruster-btn">◀ RCS LEFT <kbd>A / ←</kbd></button>
+          <button id="btnMain" class="thruster-btn main">▲ MAIN ENGINE <kbd>W / ↑</kbd></button>
+          <button id="btnRight" class="thruster-btn">RCS RIGHT ▶ <kbd>D / →</kbd></button>
+          <button id="pauseBtn" class="btn-ghost">⏯ Pause <kbd>Space</kbd></button>
+        </div>
+        <div class="reward-ticker">
+          <div>
+            <span class="tick-label">RAW SCORE</span>
+            <strong id="hudRawTotal" class="tick-val cyan">0.0</strong>
+          </div>
+          <div>
+            <span class="tick-label">SHAPED BONUS</span>
+            <strong id="hudShapedTotal" class="tick-val amber">0.0</strong>
+          </div>
+          <div>
+            <span class="tick-label">FRAME DELTA</span>
+            <strong id="hudFrameDelta" class="tick-val">+0.00 / +0.00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="telemetry-panel">
+      <div class="panel-card">
+        <h2>FLIGHT TELEMETRY</h2>
+        <div class="horizon-row">
+          <canvas id="horizonCanvas" width="110" height="110"></canvas>
+          <div class="telem-grid">
+            <div class="telem-item"><span>ALT (y)</span><strong id="telAlt">0.00</strong></div>
+            <div class="telem-item"><span>VERT (vy)</span><strong id="telVy">0.00</strong></div>
+            <div class="telem-item"><span>HORZ (vx)</span><strong id="telVx">0.00</strong></div>
+            <div class="telem-item"><span>TILT (°)</span><strong id="telAngle">0.0°</strong></div>
+          </div>
+        </div>
+        <div class="legs-row">
+          <span id="ledLeft" class="led">L GEAR</span>
+          <span id="ledRight" class="led">R GEAR</span>
+          <span id="telStep" class="step-pill">STEP 0 / 1000</span>
+        </div>
+      </div>
+
+      <div class="panel-card" id="brainCard">
+        <div class="card-head">
+          <h2>PPO BRAIN DIAGNOSTICS</h2>
+          <span id="valEstimate" class="val-pill">V(s): --</span>
+        </div>
+        <div class="prob-bars">
+          <div class="prob-row"><span>NOOP</span><div class="bar"><div id="prob0" class="fill"></div></div><em id="probTxt0">0%</em></div>
+          <div class="prob-row"><span>LEFT</span><div class="bar"><div id="prob1" class="fill"></div></div><em id="probTxt1">0%</em></div>
+          <div class="prob-row"><span>MAIN</span><div class="bar"><div id="prob2" class="fill main"></div></div><em id="probTxt2">0%</em></div>
+          <div class="prob-row"><span>RIGHT</span><div class="bar"><div id="prob3" class="fill"></div></div><em id="probTxt3">0%</em></div>
+        </div>
+      </div>
+
+      <div class="panel-card" id="raceCard" style="display:none;">
+        <h2>RACE STANDINGS (SAME SEED)</h2>
+        <div class="race-rows">
+          <div class="race-row"><span>YOU</span><strong id="raceLeft">FLYING | 0.0</strong></div>
+          <div class="race-row"><span>AI</span><strong id="raceRight">FLYING | 0.0</strong></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="lab-drawer">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="leaderboard">🏆 Leaderboard</button>
+      <button class="tab-btn" data-tab="analytics">📊 Lab Analytics &amp; 95% CIs</button>
+      <button class="tab-btn" data-tab="sandbox">🧪 Reward Lab &amp; Trainer</button>
+    </div>
+
+    <div id="tab-leaderboard" class="tab-pane active">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Pilot</th><th>Mode</th><th>Variant</th><th>Mission</th><th>Seed</th><th>Raw Score</th><th>Steps</th><th>Outcome</th></tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+
+    <div id="tab-analytics" class="tab-pane">
+      <div id="variantCards" class="variant-grid"></div>
+      <div class="curve-row">
+        <div class="curve-box">
+          <h3>Multi-Seed Training Curve (`ep_rew_mean`)</h3>
+          <canvas id="curveCanvas" width="560" height="220"></canvas>
+        </div>
+        <div class="curve-box">
+          <h3>All Runs (`eval_summaries` + ONNX status)</h3>
+          <table class="data-table compact">
+            <thead>
+              <tr><th>Run</th><th>Eval Mean</th><th>Landing</th><th>Hover</th><th>ONNX</th><th>Action</th></tr>
+            </thead>
+            <tbody id="runsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-sandbox" class="tab-pane">
+      <div class="sandbox-grid">
+        <div class="sliders">
+          <label>Time Fee (per step): <span id="lblTimeFee">-0.01</span>
+            <input id="slTimeFee" type="range" min="-0.2" max="0.05" step="0.01" value="-0.01" />
+          </label>
+          <label>Hover Bonus (upright &amp; slow): <span id="lblHoverBonus">0.00</span>
+            <input id="slHoverBonus" type="range" min="0" max="2.0" step="0.1" value="0" />
+          </label>
+          <label>Distance Weight (w_d): <span id="lblWd">10.0</span>
+            <input id="slWd" type="range" min="0" max="20" step="1" value="10" />
+          </label>
+          <label>Speed Weight (w_v): <span id="lblWv">5.0</span>
+            <input id="slWv" type="range" min="0" max="15" step="1" value="5" />
+          </label>
+          <label>Angle Weight (w_a): <span id="lblWa">5.0</span>
+            <input id="slWa" type="range" min="0" max="15" step="1" value="5" />
+          </label>
+          <label>Leg Contact Weight (w_l): <span id="lblWl">10.0</span>
+            <input id="slWl" type="range" min="0" max="20" step="1" value="10" />
+          </label>
+        </div>
+        <div class="sandbox-actions">
+          <p class="hint">Test custom reward weights live in Manual/AI mode (<code>CUSTOM</code>) or launch a background PPO training job.</p>
+          <button id="applyCustomBtn" class="btn-launch">🧪 Launch Sandbox Flight</button>
+          <div class="train-row">
+            <input id="trainSteps" type="number" value="25000" min="2048" max="1000000" step="5000" />
+            <button id="trainCustomBtn" class="btn-ghost">⚡ Train Custom PPO</button>
+          </div>
+          <div id="jobsList" class="jobs-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/audio.js"></script>
+  <script src="/static/game.js"></script>
+</body>
+</html>

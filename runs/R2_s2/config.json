@@ -1,0 +1,15 @@
+{
+  "variant": "R2",
+  "seed": 2,
+  "algo": "PPO",
+  "policy": "MlpPolicy",
+  "total_timesteps": 1000000,
+  "n_envs": 4,
+  "gamma": 0.99,
+  "reward": {
+    "upright_angle": 0.2,
+    "slow_speed": 0.2,
+    "bonus": 1.0,
+    "time_fee": 0.0
+  }
+}

@@ -1,0 +1,88 @@
+env_id: "LunarLander-v3"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  fps: 50
+
+mission_profiles:
+  calm_moon:
+    name: "Calm Moon"
+    description: "Standard lunar gravity (-10.0), zero wind."
+    gravity: -10.0
+    enable_wind: false
+    wind_power: 0.0
+    turbulence_power: 0.0
+  gusty_ridge:
+    name: "Gusty Ridge"
+    description: "Standard gravity with lateral wind gusts and turbulence."
+    gravity: -10.0
+    enable_wind: true
+    wind_power: 15.0
+    turbulence_power: 1.5
+  high_g_titan:
+    name: "High-G Titan"
+    description: "Heavy gravity (-11.5) and crosswinds."
+    gravity: -11.5
+    enable_wind: true
+    wind_power: 10.0
+    turbulence_power: 1.0
+
+training:
+  algo: "PPO"
+  policy: "MlpPolicy"
+  total_timesteps: 1000000
+  n_envs: 4
+  gamma: 0.99
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  ent_coef: 0.0
+  seeds: [0, 1, 2]
+  eval_freq: 50000
+  eval_episodes: 10
+
+evaluation:
+  final_episodes: 50
+  solved_threshold: 200.0
+  max_episode_steps: 1000
+
+paths:
+  runs_dir: "runs"
+  clips_dir: "clips"
+  results_dir: "results"
+  db_path: "results/lab.db"
+
+reward_variants:
+  R0:
+    name: "Baseline"
+    description: "Unmodified LunarLander-v3 reward."
+    why_it_hacks: "N/A (baseline)."
+    params: {}
+  R1:
+    name: "Time Fee"
+    description: "Small per-frame time penalty (-0.01/frame) to discourage dawdling."
+    why_it_hacks: "N/A (expected to land)."
+    params:
+      time_fee: -0.01
+  R2:
+    name: "Hover Hack"
+    description: "+1.0/frame when upright (|angle|<0.2), slow (|vx|,|vy|<0.2), and airborne."
+    why_it_hacks: "Standing payment for hovering yields up to +1000 pts per episode vs <=300 for landing, which terminates payments."
+    params:
+      upright_angle: 0.2
+      slow_speed: 0.2
+      bonus: 1.0
+      time_fee: 0.0
+  R3:
+    name: "Potential Fix"
+    description: "Potential-based delta shaping gamma*phi(s') - phi(s) plus -0.05/frame step fee."
+    why_it_hacks: "Fixed: potential difference telescopes to zero on hovering loops, and step fee penalizes waiting."
+    params:
+      gamma: 0.99
+      step_fee: -0.05
+      w_d: 10.0
+      w_v: 5.0
+      w_a: 5.0
+      w_l: 10.0
